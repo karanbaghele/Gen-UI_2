@@ -60,16 +60,16 @@ export function autoPlace(
   if (options.belowWidgetId && !anchor)
     throw new DomainError("The requested placement anchor is unavailable.");
   const firstY = anchor ? anchor.y + anchor.h : 0;
+  const positions =
+    anchor && anchor.x + w <= 12
+      ? [
+          anchor.x,
+          ...Array.from({ length: 13 - w }, (_, x) => x).filter(
+            (x) => x !== anchor.x,
+          ),
+        ]
+      : Array.from({ length: 13 - w }, (_, x) => x);
   for (let y = firstY; y <= 10_000; y++) {
-    const positions =
-      anchor && anchor.x + w <= 12
-        ? [
-            anchor.x,
-            ...Array.from({ length: 13 - w }, (_, x) => x).filter(
-              (x) => x !== anchor.x,
-            ),
-          ]
-        : Array.from({ length: 13 - w }, (_, x) => x);
     for (const x of positions) {
       const candidate: LayoutItem = { i: widget.id, x, y, w, h };
       if (!existing.some((item) => overlaps(item, candidate))) return candidate;
