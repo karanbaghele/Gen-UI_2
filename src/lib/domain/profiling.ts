@@ -102,9 +102,8 @@ export function profileCsv(text: string, metadata: DatasetMetadata): Dataset {
       );
     const normalized: DataRow = {};
     row.forEach((value, column) => {
-      normalized[headers[column]] = emptyTokens.has(value.trim())
-        ? null
-        : value.trim();
+      const trimmed = value.trim();
+      normalized[headers[column]] = emptyTokens.has(trimmed) ? null : trimmed;
     });
     return normalized;
   });
